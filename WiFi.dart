@@ -240,51 +240,51 @@ import 'package:flutter/material.dart';
 //     return Colors.grey;
 //   }
 // }
-import 'package:flutter/services.dart';
-class wifiInfoScreen extends StatefulWidget {
-  const wifiInfoScreen({super.key});
-
-  @override
-  State<wifiInfoScreen> createState() => _wifiInfoScreenState();
-}
-
-class _wifiInfoScreenState extends State<wifiInfoScreen> {
-
-    Map<String,String> wifiInfo={
-      'SSID':'غير متوفر',
-      'Security':'WAP2-PSK',
-      'Signal Strength':'(%75) قوية ',
-      'BSSID':'02:00:00:00:00:000',
-      'IP Address':'غير متوفر ',
-      'Subnet Mask':'255.255.255.0',
-      'Gateway':'192.168.1.1',
-      'Frequency':'2.4 GHz',
-
-
-    };
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("معلومات الشبكة"),
-      ),
-      body:  ListView(
-        children: [
-          Card(
-            child: Column(
-              children: [
-                  Text(
-                    wifiInfo['SSID']!,
-                    style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),
-                    textAlign: TextAlign.center,
-                  ),
-                SizedBox(height: 8,)
-
-              ],
-            ),
-          )
-        ],
-      ),
-    );
-  }
-}
+// import 'package:flutter/services.dart';
+// class wifiInfoScreen extends StatefulWidget {
+//   const wifiInfoScreen({super.key});
+//
+//   @override
+//   State<wifiInfoScreen> createState() => _wifiInfoScreenState();
+// }
+//
+// class _wifiInfoScreenState extends State<wifiInfoScreen> {
+//
+//     Map<String,String> wifiInfo={
+//       'SSID':'غير متوفر',
+//       'Security':'WAP2-PSK',
+//       'Signal Strength':'(%75) قوية ',
+//       'BSSID':'02:00:00:00:00:000',
+//       'IP Address':'غير متوفر ',
+//       'Subnet Mask':'255.255.255.0',
+//       'Gateway':'192.168.1.1',
+//       'Frequency':'2.4 GHz',
+//
+//
+//     };
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(
+//         title: Text("معلومات الشبكة"),
+//       ),
+//       body:  ListView(
+//         children: [
+//           Card(
+//             child: Column(
+//               children: [
+//                   Text(
+//                     wifiInfo['SSID']!,
+//                     style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),
+//                     textAlign: TextAlign.center,
+//                   ),
+//                 SizedBox(height: 8,)
+//
+//               ],
+//             ),
+//           )
+//         ],
+//       ),
+//     );
+//   }
+// }
