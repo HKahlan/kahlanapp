@@ -350,7 +350,9 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
             return Card(
               margin: EdgeInsets.symmetric(horizontal: 16,vertical: 4),
               child: ListTile(
-                title: Text("تفاصيل الشبكة"),
+                title: Text(enter.key),
+                subtitle: Text(enter.value),
+
               ),
             );
           })
