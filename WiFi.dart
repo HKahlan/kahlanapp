@@ -291,7 +291,7 @@
 // }
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+//import 'package:flutter/services.dart';
 import 'package:wifi_info_flutter/wifi_info_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:charts_flutter/flutter.dart' as charts;
@@ -321,11 +321,12 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("معلومات الشبكة"),
+        title: const Text("معلومات الشبكة"),
       ),
       body:  ListView(
         children: [
           Card(
+            margin: EdgeInsets.all(16),
             child: Column(
               children: [
                   Text(
@@ -333,11 +334,27 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
                     style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center,
                   ),
-                SizedBox(height: 8,)
+                SizedBox(height: 8),
+                Text("متصل بالشبكة"),
+                
 
               ],
             ),
-          )
+          ),
+          Padding(
+            padding: EdgeInsets.all(16),
+            child: Text("تفاصيل الشبكة",style: TextStyle(fontSize: 18),),
+          
+          ),
+          ...wifiInfo.entries.map((enter){
+            return Card(
+              margin: EdgeInsets.symmetric(horizontal: 16,vertical: 4),
+              child: ListTile(
+                title: Text("تفاصيل الشبكة"),
+              ),
+            );
+          })
+          
         ],
       ),
     );
