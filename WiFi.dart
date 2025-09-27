@@ -1180,7 +1180,7 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
       context,
     ).showSnackBar(SnackBar(content: Text('تم نسخ $fieldName إلى الحافظة')));
   }
-//دالة تستدعي مرة واحدة 
+//دالة تستدعي مرة واحدة
   @override
   void initState() {
     super.initState();
@@ -1191,9 +1191,9 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("معلومات الشبكة"),
+        title: const Text("معلومات الشبكة"),//استخدمنا عامل شرطي
         backgroundColor: _isConnected ? Colors.green : Colors.orange,
-        actions: [
+        actions: [//قا
           IconButton(
             icon: _isConnected
                 ? Icon(Icons.wifi, color: Colors.white)
