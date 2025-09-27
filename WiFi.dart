@@ -979,14 +979,14 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
                   style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),
-                SizedBox(height: 8),
+                 const SizedBox(height: 8),
                 Text("متصل بالشبكة"),
-                SizedBox(height: 16,),
+                const SizedBox(height: 16,),
                 LinearProgressIndicator(
                   value: _calculateSignalValue(wifiInfo['signal Strength']!),
                   backgroundColor: Colors.grey[300],
                   valueColor: AlwaysStoppedAnimation<Color>(
-                    _getSgnalcolor(wifiInfo['Signal Strength']!),
+                    _getSignalColor(wifiInfo['Signal Strength']!),
                   ),
                 ),
                 SizedBox(height: 8,),
@@ -1016,5 +1016,18 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
       ),
     );
   }
-  double _calculateSignalValue()
+  double _calculateSignalValue(String signalText){
+    if(signalText.contains('ضعيفة')) return 0.3;
+    if(signalText.contains('متوسطة')) return 0.5;
+    if(signalText.contains('وية')) return 0.75;
+   return 0.5;
+  }
+  Color _getSignalColor(String signalText) {
+    if (signalText.contains('ضعيفة')) return Colors.red;
+    if (signalText.contains('متوسطة')) return Colors.orange;
+    if (signalText.contains('قوية')) return Colors.green;
+    return Colors.blue;
+  }
 }
+
+
