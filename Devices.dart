@@ -55,7 +55,9 @@ class _DevicesScreenState extends State<DevicesScreen> {
   }
 
   Future<void> _scanNetwork() async {
+
     final info = NetworkInfo();
+
     String? ip = await info.getWifiIP();
     String? subnet = await info.getWifiSubmask();
 
