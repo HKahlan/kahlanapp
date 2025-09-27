@@ -1180,7 +1180,7 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
       context,
     ).showSnackBar(SnackBar(content: Text('تم نسخ $fieldName إلى الحافظة')));
   }
-
+//دالة تستدعي مرة واحدة 
   @override
   void initState() {
     super.initState();
