@@ -54,5 +54,34 @@ class _PortScannerScreenState extends State<PortScannerScreen> {
 
   @override
   Widget build(BuildContext context) {
-
+    return Scaffold(
+      appBar: AppBar(title: Text("Port Scanner")),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          children: [
+            TextField(
+              controller: ipController,
+              decoration: InputDecoration(
+                labelText: "Target IP",
+                border: OutlineInputBorder(),
+              ),
+            ),
+            SizedBox(height: 12),
+            TextField(
+              controller: portRangeController,
+              decoration: InputDecoration(
+                labelText: "Port Range(e.g 1-1024)",
+                border: OutlineInputBorder(),
+              ),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(onPressed: scarnPorts, child: Text("Scan")),
+            SizedBox(height: 20),
+            Text("Results will appear here ..."),
+          ],
+        ),
+      ),
+    );
+  }
 }
