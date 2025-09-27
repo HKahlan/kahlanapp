@@ -962,7 +962,7 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
             ,)
         ],
       ),
-      body:  ListView(
+      body: _isRefreshing?Center(child: CircularProgressIndicator(),) ListView(
         children: [
           Card(
             margin: EdgeInsets.all(16),
