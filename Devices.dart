@@ -1,36 +1,36 @@
-import 'package:flutter/material.dart';
-
-class DevicesScreen extends StatelessWidget {
-  const DevicesScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text("Devices"),
-
-        ),
-        body: ListView.builder(
-          itemCount: 5,
-            itemBuilder: (context,index){
-            return Card(
-              child: ListTile(
-                leading: Icon(Icons.computer),
-                title: Text("Device ${index + 1}"),
-                subtitle: Text("192.168.${index + 2}"),
-                trailing: Icon(Icons.arrow_forward_ios),
-              ),
-            );
-            }
-
-
-        ),
-      ),
-    );
-  }
-}
+//import 'package:flutter/material.dart';
+//
+// class DevicesScreen extends StatelessWidget {
+//   const DevicesScreen({super.key});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return MaterialApp(
+//       debugShowCheckedModeBanner: false,
+//       home: Scaffold(
+//         appBar: AppBar(
+//           title: Text("Devices"),
+//
+//         ),
+//         body: ListView.builder(
+//           itemCount: 5,
+//             itemBuilder: (context,index){
+//             return Card(
+//               child: ListTile(
+//                 leading: Icon(Icons.computer),
+//                 title: Text("Device ${index + 1}"),
+//                 subtitle: Text("192.168.${index + 2}"),
+//                 trailing: Icon(Icons.arrow_forward_ios),
+//               ),
+//             );
+//             }
+//
+//
+//         ),
+//       ),
+//     );
+//   }
+// }
 import 'package:flutter/material.dart';
 //import 'package:ping_discover_network/ping_discover_network.dart';
 import 'package:network_info_plus/network_info_plus.dart';
