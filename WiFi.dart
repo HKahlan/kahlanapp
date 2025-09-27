@@ -1193,7 +1193,7 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
       appBar: AppBar(
         title: const Text("معلومات الشبكة"),//استخدمنا عامل شرطي
         backgroundColor: _isConnected ? Colors.green : Colors.orange,
-        actions: [//قا
+        actions: [//قائمت ازرار
           IconButton(
             icon: _isConnected
                 ? Icon(Icons.wifi, color: Colors.white)
