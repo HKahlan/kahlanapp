@@ -952,7 +952,10 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
       String? wifiName=await networkInfo.getWifiName();
       String? wifiBSSID= await networkInfo.getWifiBSSID();
       String? wifiIP = await networkInfo.getWifiIP();
-      _isConnacted =wifiName=
+      _isConnacted =wifiName!= null &&
+          wifiName!='null'&&
+          wifiName.isNotEmpty&&
+    wifiIP!=null;
     }
     catch(e){
       setState(() {
