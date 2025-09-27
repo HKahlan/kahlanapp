@@ -14,6 +14,11 @@ class AboutScreen extends StatelessWidget {
 class AboutS extends StatelessWidget {
   const AboutS({super.key});
 
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(title: Text("About")
+          ,),
       body: Center(
         child: Padding(padding: EdgeInsets.all(16),child: Text(
              "Fing Clone App\n\n"
