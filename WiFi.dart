@@ -1,4 +1,4 @@
-// // import 'package:flutter/material.dart';
+//import 'package:flutter/material.dart';
 // //
 // // class WifiInfoScreen extends StatelessWidget {
 // //   const WifiInfoScreen({super.key});
@@ -929,6 +929,7 @@ class WifiInfoScreen extends StatefulWidget {
 
 
 class _WifiInfoScreenState extends State<WifiInfoScreen> {
+  final NetworkInfo networkInfo= NetworkInfo();
 
   Map<String, String> wifiInfo = {
     'SSID': 'جاري التحميل...',
@@ -942,10 +943,23 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
     'Link Speed': 'جاري القياس...',
   };
   bool _isRefreshing = false;
+  bool _isConnacted = false;
   Future<void> _refreshwifiinfo() async{
     setState(() {
       _isRefreshing=true;
     });
+    try{
+      String? wifiName=await networkInfo.getWifiName();
+      String? wifiBSSID= await networkInfo.getWifiBSSID();
+      String? wifiIP = await networkInfo.getWifiIP();
+      _isConnacted =wifiName=
+    }
+    catch(e){
+      setState(() {
+        wifiInfo['Signal Strength']=['قوية(%75)','متوسطة(%50)','ضعيفة(%30)'][DateTime.now().second %3];
+        _isRefreshing=false;
+      });
+    }
  await Future.delayed(Duration(seconds:2));
  setState(() {
    wifiInfo['Signal Strength']=['قوية(%75)','متوسطة(%50)','ضعيفة(%30)'][DateTime.now().second %3];
@@ -1019,7 +1033,7 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
   double _calculateSignalValue(String signalText){
     if(signalText.contains('ضعيفة')) return 0.3;
     if(signalText.contains('متوسطة')) return 0.5;
-    if(signalText.contains('وية')) return 0.75;
+    if(signalText.contains('قوية')) return 0.75;
    return 0.5;
   }
   Color _getSignalColor(String signalText) {
