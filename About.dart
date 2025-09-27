@@ -25,5 +25,10 @@ class AboutS extends StatelessWidget {
         "This is a demo app built with Flutter to simulate "
             "a simple network scanner UI like Fing.\n\n"
             "For educational purposes only.",
-      
+          textAlign: TextAlign.center,
+            ),),
+      ),
+    );
+  }
+}
 
