@@ -47,7 +47,7 @@ class _PortScannerScreenState extends State<PortScannerScreen> {
     }
     setState(() {
       results += openPorts.isEmpty
-          ? "\n❌ لا توجد منافذ مفتوحة في هذا النطاق"
+          ? "\n لا توجد منافذ مفتوحة في هذا النطاق"
           : "\n${openPorts.join("\n")}";
     });
   }
