@@ -1146,7 +1146,7 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
         });
       }
     } catch (e) {//التقط الخطاء
-      setState(() {
+      setState(() {                               //eمتغير نعمل به معلومات الخطاء
         wifiInfo['SSID'] = 'خطأ في الاتصال';
         _isRefreshing = false;
         _isConnected = false;
