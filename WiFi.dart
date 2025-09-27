@@ -946,7 +946,11 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
     setState(() {
       _isRefreshing=true;
     });
-
+ await Future.delayed(Duration(seconds:2));
+ setState(() {
+   wifiInfo['Signal Strength']=['قوية(%75)','متوسطة(%50)','ضعيفة(%30)'][DateTime.now().second %3];
+   _isRefreshing=false;
+ });
   }
 
   @override
@@ -962,7 +966,9 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
             ,)
         ],
       ),
-      body: _isRefreshing?Center(child: CircularProgressIndicator(),) ListView(
+      body: _isRefreshing?Center(child: CircularProgressIndicator(),
+      ):
+      ListView(
         children: [
           Card(
             margin: EdgeInsets.all(16),
@@ -975,6 +981,16 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
                 ),
                 SizedBox(height: 8),
                 Text("متصل بالشبكة"),
+                SizedBox(height: 16,),
+                LinearProgressIndicator(
+                  value: _calculateSignalValue(wifiInfo['signal Strength']!),
+                  backgroundColor: Colors.grey[300],
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    _getSgnalcolor(wifiInfo['Signal Strength']!),
+                  ),
+                ),
+                SizedBox(height: 8,),
+                Text(wifiInfo['signal Strength']!),
 
 
               ],
@@ -1000,4 +1016,5 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
       ),
     );
   }
+  double _calculateSignalValue()
 }
