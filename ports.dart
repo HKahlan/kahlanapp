@@ -33,6 +33,8 @@ class _PortScannerScreenState extends State<PortScannerScreen> {
     setState(() {
       results = "جاري الفحص على$ip من$startPort الى $endPort";
     });
+
+    
     List<String> openPots = [];
     for (int port = startPort; port <= endPort; port++) {
       try {
