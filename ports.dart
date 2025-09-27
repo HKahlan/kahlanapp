@@ -16,6 +16,7 @@ class _PortScannerScreenState extends State<PortScannerScreen> {
   String results = "";
 
   get openPorts => null;
+  
   //debugShowCheckedModeBanne: false;
   Future<void> scarnPorts() async {
     final ip = ipController.text.trim();
