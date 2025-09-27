@@ -987,7 +987,8 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
     String _getRealisticSignal(){
       final strengths=[ 'ممتازة(%90)','قوية(%75)',
       'متوسطة(%50)',
-    'ضعيفة(%30)',]
+    'ضعيفة(%30)',];
+      return strengths[DateTime.now().microsecond % strengths.length];
     }
 
 
