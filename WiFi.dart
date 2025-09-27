@@ -1094,7 +1094,9 @@ class WifiInfoScreen extends StatefulWidget {
 }
 
 class _WifiInfoScreenState extends State<WifiInfoScreen> {
+
   final NetworkInfo networkInfo = NetworkInfo();
+
   Map<String, String> wifiInfo = {
     'SSID': 'جاري التحميل...',
     'BSSID': 'جاري التحميل...',
@@ -1119,7 +1121,7 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
       String? wifiBSSID = await networkInfo.getWifiBSSID();
       String? wifiIP = await networkInfo.getWifiIP();
 
-      // التحقق من الاتصال
+      // التحقق من الاتصال                                يعني هل القيمة فارغة
       _isConnected =
           wifiName != null &&
           wifiName != 'null' &&
