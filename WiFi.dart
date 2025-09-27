@@ -959,19 +959,32 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
         setState(() {
           wifiInfo['SSID']= wifiName!;
           wifiInfo['BSSID']=wifiBSSID ?? 'غير معروف';
-          wifiInfo
+          wifiInfo['IP Address']=wifiIP!;
+          wifiInfo['Signal Strength']=_getRealisticSignal();
+          _isRefreshing=false;
         });
+
+      }
+      else{
+        setState(() {
+          wifiInfo['SSID']= 'غير متصل ';
+          wifiInfo['BSSID']= 'غير معروف';
+          wifiInfo['IP Address']='غير متوفر';
+          wifiInfo['Signal Strength']='غير متوفر';
+          _isRefreshing=false;
       }
     } catch (e) {
-      setState(() {
-        wifiInfo['Signal Strength'] = [
-          'قوية(%75)',
-          'متوسطة(%50)',
-          'ضعيفة(%30)',
-        ][DateTime.now().second % 3];
-        _isRefreshing = false;
-      });
+        setState(() {
+
+          wifiInfo['SSID']='خطا بالاتصال';
+          _isRefreshing=false;
+          _isRefreshing=false;
+
+        });
+        }
+
     }
+    
     await Future.delayed(Duration(seconds: 2));
     setState(() {
       wifiInfo['Signal Strength'] = [
