@@ -1174,7 +1174,7 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
       );
       return;
     }
-
+//نشاء كان جديد
     Clipboard.setData(ClipboardData(text: text));
     ScaffoldMessenger.of(
       context,
