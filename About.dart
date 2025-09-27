@@ -24,7 +24,8 @@ class AboutS extends StatelessWidget {
              "Fing Clone App\n\n"
         "This is a demo app built with Flutter to simulate "
             "a simple network scanner UI like Fing.\n\n"
-            "For educational purposes only.",
+            "For educational purposes only."
+          "kahalan Ahmed",
           textAlign: TextAlign.center,
             ),),
       ),
