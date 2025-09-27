@@ -45,6 +45,7 @@ class DevicesScreen extends StatefulWidget {
 
 class _DevicesScreenState extends State<DevicesScreen> {
   final List<Map<String, String>> _devices = [];
+  
   bool _isLoading = true;
 
   @override
