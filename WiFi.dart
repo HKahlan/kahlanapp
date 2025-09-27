@@ -973,7 +973,7 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
           wifiInfo['Signal Strength']='غير متوفر';
           _isRefreshing=false;
       });
-    } cart(e) {
+    } catch (e) {
         setState(() {
 
           wifiInfo['SSID']='خطا بالاتصال';
@@ -984,6 +984,7 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
         }
 
     }
+    
 
     await Future.delayed(Duration(seconds: 2));
     setState(() {
