@@ -941,11 +941,26 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
     'Frequency': '2.4 GHz / 5 GHz',
     'Link Speed': 'جاري القياس...',
   };
+  bool _isRefreshing = false;
+  Future<void> _refreshwifiinfo() async{
+    setState(() {
+      _isRefreshing=true;
+    });
+
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text("معلومات الشبكة"),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.refresh),
+              onPressed: _isRefreshing ? null:_refreshwifiinfo,
+          tooltip: "تحديث المعلومات"
+            ,)
+        ],
       ),
       body:  ListView(
         children: [
