@@ -4,7 +4,7 @@ import 'ports.dart';
 
 import 'About.dart';
 import 'Speed.dart';
-//import 'WiFi.dart';
+import 'WiFi.dart';
 
 // void main() {
 //   runApp(SpeedTestscreen());
@@ -47,7 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<Widget> _screens = const [
     DevicesScreen(),
     PortScannerScreen(),
-   // WifiInfoScreen(),
+    WifiInfoScreen(),
     SpeedTestScreen(),
     AboutScreen(),
   ];
