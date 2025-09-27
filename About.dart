@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
 
+class AboutScreen extends StatelessWidget {
+  const AboutScreen({super.key});
 
-class AboutS extends StatelessWidget {
-  const AboutS({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home:AboutS() ,
+    );
+  }
+}
 
   @override
   Widget build(BuildContext context) {
