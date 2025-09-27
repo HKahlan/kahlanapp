@@ -915,4 +915,74 @@
 // //   @override
 // //   bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 // // }
+import 'package:flutter/material.dart';
 
+import 'package:network_info_plus/network_info_plus.dart';
+
+
+class WifiInfoScreen extends StatefulWidget {
+  const WifiInfoScreen({super.key});
+
+  @override
+  State<WifiInfoScreen> createState() => _WifiInfoScreenState();
+}
+
+
+class _WifiInfoScreenState extends State<WifiInfoScreen> {
+
+  Map<String, String> wifiInfo = {
+    'SSID': 'جاري التحميل...',
+    'Security': 'WPA2-PSK',
+    'Signal Strength': 'جاري القياس...',
+    'BSSID': 'جاري التحميل...',
+    'IP Address': 'جاري التحميل...',
+    'Subnet Mask': '255.255.255.0',
+    'Gateway': '192.168.1.1',
+    'Frequency': '2.4 GHz / 5 GHz',
+    'Link Speed': 'جاري القياس...',
+  };
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("معلومات الشبكة"),
+      ),
+      body:  ListView(
+        children: [
+          Card(
+            margin: EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Text(
+                  wifiInfo['SSID']!,
+                  style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(height: 8),
+                Text("متصل بالشبكة"),
+
+
+              ],
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.all(16),
+            child: Text("تفاصيل الشبكة",style: TextStyle(fontSize: 18),),
+
+          ),
+          for (var enter in wifiInfo.entries)
+            Card(
+              margin: EdgeInsets.symmetric(horizontal: 16,vertical: 4),
+              child: ListTile(
+                title: Text(enter.key),
+                subtitle: Text(enter.value),
+
+              ),
+
+            )
+
+        ],
+      ),
+    );
+  }
+}
