@@ -984,17 +984,22 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
         }
 
     }
-    
+    String _getRealisticSignal(){
+      final strengths=[ 'ممتازة(%90)','قوية(%75)',
+      'متوسطة(%50)',
+    'ضعيفة(%30)',]
+    }
 
-    await Future.delayed(Duration(seconds: 2));
-    setState(() {
-      wifiInfo['Signal Strength'] = [
-        'قوية(%75)',
-        'متوسطة(%50)',
-        'ضعيفة(%30)',
-      ][DateTime.now().second % 3];
-      _isRefreshing = false;
-    });
+
+    // await Future.delayed(Duration(seconds: 2));
+    // setState(() {
+    //   wifiInfo['Signal Strength'] = [
+    //     'قوية(%75)',
+    //     'متوسطة(%50)',
+    //     'ضعيفة(%30)',
+    //   ][DateTime.now().second % 3];
+    //   _isRefreshing = false;
+    // });
   }
 
   @override
