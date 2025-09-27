@@ -1164,10 +1164,10 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
     ];
     return strengths[DateTime.now().millisecond % strengths.length];
   }
-//دالة النسخ من نوع 
+//دالة النسخ من نوع
   void _copyToClipboard(String text, String fieldName) {
     if (text == 'غير متوفر' ||
-        text == 'غير متصل' ||
+        text == 'غير متصل' ||                  //التحقق من النص
         text.contains('جاري التحميل')) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('لا يوجد محتوى لنسخه في $fieldName')),
