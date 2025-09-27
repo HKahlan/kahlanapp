@@ -919,7 +919,6 @@ import 'package:flutter/material.dart';
 
 import 'package:network_info_plus/network_info_plus.dart';
 
-
 class WifiInfoScreen extends StatefulWidget {
   const WifiInfoScreen({super.key});
 
@@ -927,9 +926,8 @@ class WifiInfoScreen extends StatefulWidget {
   State<WifiInfoScreen> createState() => _WifiInfoScreenState();
 }
 
-
 class _WifiInfoScreenState extends State<WifiInfoScreen> {
-  final NetworkInfo networkInfo= NetworkInfo();
+  final NetworkInfo networkInfo = NetworkInfo();
 
   Map<String, String> wifiInfo = {
     'SSID': 'جاري التحميل...',
@@ -944,30 +942,45 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
   };
   bool _isRefreshing = false;
   bool _isConnacted = false;
-  Future<void> _refreshwifiinfo() async{
+  Future<void> _refreshwifiinfo() async {
     setState(() {
-      _isRefreshing=true;
+      _isRefreshing = true;
     });
-    try{
-      String? wifiName=await networkInfo.getWifiName();
-      String? wifiBSSID= await networkInfo.getWifiBSSID();
+    try {
+      String? wifiName = await networkInfo.getWifiName();
+      String? wifiBSSID = await networkInfo.getWifiBSSID();
       String? wifiIP = await networkInfo.getWifiIP();
-      _isConnacted =wifiName!= null &&
-          wifiName!='null'&&
-          wifiName.isNotEmpty&&
-    wifiIP!=null;
-    }
-    catch(e){
+      _isConnacted =
+          wifiName != null &&
+          wifiName != 'null' &&
+          wifiName.isNotEmpty &&
+          wifiIP != null;
+      if(_isConnacted){
+        setState(() {
+          wifiInfo['SSID']= wifiName!;
+          wifiInfo['BSSID']=wifiBSSID ?? 'غير معروف';
+          wifiInfo
+        });
+      }
+    } catch (e) {
       setState(() {
-        wifiInfo['Signal Strength']=['قوية(%75)','متوسطة(%50)','ضعيفة(%30)'][DateTime.now().second %3];
-        _isRefreshing=false;
+        wifiInfo['Signal Strength'] = [
+          'قوية(%75)',
+          'متوسطة(%50)',
+          'ضعيفة(%30)',
+        ][DateTime.now().second % 3];
+        _isRefreshing = false;
       });
     }
- await Future.delayed(Duration(seconds:2));
- setState(() {
-   wifiInfo['Signal Strength']=['قوية(%75)','متوسطة(%50)','ضعيفة(%30)'][DateTime.now().second %3];
-   _isRefreshing=false;
- });
+    await Future.delayed(Duration(seconds: 2));
+    setState(() {
+      wifiInfo['Signal Strength'] = [
+        'قوية(%75)',
+        'متوسطة(%50)',
+        'ضعيفة(%30)',
+      ][DateTime.now().second % 3];
+      _isRefreshing = false;
+    });
   }
 
   @override
@@ -978,67 +991,68 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
         actions: [
           IconButton(
             icon: Icon(Icons.refresh),
-              onPressed: _isRefreshing ? null:_refreshwifiinfo,
-          tooltip: "تحديث المعلومات"
-            ,)
+            onPressed: _isRefreshing ? null : _refreshwifiinfo,
+            tooltip: "تحديث المعلومات",
+          ),
         ],
       ),
-      body: _isRefreshing?Center(child: CircularProgressIndicator(),
-      ):
-      ListView(
-        children: [
-          Card(
-            margin: EdgeInsets.all(16),
-            child: Column(
+      body: _isRefreshing
+          ? Center(child: CircularProgressIndicator())
+          : ListView(
               children: [
-                Text(
-                  wifiInfo['SSID']!,
-                  style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),
-                  textAlign: TextAlign.center,
-                ),
-                 const SizedBox(height: 8),
-                Text("متصل بالشبكة"),
-                const SizedBox(height: 16,),
-                LinearProgressIndicator(
-                  value: _calculateSignalValue(wifiInfo['signal Strength']!),
-                  backgroundColor: Colors.grey[300],
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    _getSignalColor(wifiInfo['Signal Strength']!),
+                Card(
+                  margin: EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      Text(
+                        wifiInfo['SSID']!,
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 8),
+                      Text("متصل بالشبكة"),
+                      const SizedBox(height: 16),
+                      LinearProgressIndicator(
+                        value: _calculateSignalValue(
+                          wifiInfo['signal Strength']!,
+                        ),
+                        backgroundColor: Colors.grey[300],
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          _getSignalColor(wifiInfo['Signal Strength']!),
+                        ),
+                      ),
+                      SizedBox(height: 8),
+                      Text(wifiInfo['signal Strength']!),
+                    ],
                   ),
                 ),
-                SizedBox(height: 8,),
-                Text(wifiInfo['signal Strength']!),
-
-
+                Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Text("تفاصيل الشبكة", style: TextStyle(fontSize: 18)),
+                ),
+                for (var enter in wifiInfo.entries)
+                  Card(
+                    margin: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                    child: ListTile(
+                      title: Text(enter.key),
+                      subtitle: Text(enter.value),
+                    ),
+                  ),
               ],
             ),
-          ),
-          Padding(
-            padding: EdgeInsets.all(16),
-            child: Text("تفاصيل الشبكة",style: TextStyle(fontSize: 18),),
-
-          ),
-          for (var enter in wifiInfo.entries)
-            Card(
-              margin: EdgeInsets.symmetric(horizontal: 16,vertical: 4),
-              child: ListTile(
-                title: Text(enter.key),
-                subtitle: Text(enter.value),
-
-              ),
-
-            )
-
-        ],
-      ),
     );
   }
-  double _calculateSignalValue(String signalText){
-    if(signalText.contains('ضعيفة')) return 0.3;
-    if(signalText.contains('متوسطة')) return 0.5;
-    if(signalText.contains('قوية')) return 0.75;
-   return 0.5;
+
+  double _calculateSignalValue(String signalText) {
+    if (signalText.contains('ضعيفة')) return 0.3;
+    if (signalText.contains('متوسطة')) return 0.5;
+    if (signalText.contains('قوية')) return 0.75;
+    return 0.5;
   }
+
   Color _getSignalColor(String signalText) {
     if (signalText.contains('ضعيفة')) return Colors.red;
     if (signalText.contains('متوسطة')) return Colors.orange;
@@ -1046,5 +1060,3 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
     return Colors.blue;
   }
 }
-
-
