@@ -972,8 +972,8 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
           wifiInfo['IP Address']='غير متوفر';
           wifiInfo['Signal Strength']='غير متوفر';
           _isRefreshing=false;
-      }
-    } catch (e) {
+      });
+    } cart(e) {
         setState(() {
 
           wifiInfo['SSID']='خطا بالاتصال';
@@ -984,7 +984,7 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
         }
 
     }
-    
+
     await Future.delayed(Duration(seconds: 2));
     setState(() {
       wifiInfo['Signal Strength'] = [
@@ -1073,3 +1073,5 @@ class _WifiInfoScreenState extends State<WifiInfoScreen> {
     return Colors.blue;
   }
 }
+
+
