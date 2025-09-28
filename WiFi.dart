@@ -1449,7 +1449,7 @@ class _WifiInfoScreen extends StatelessWidget {
        child: Text(
          "تفاصيل الشبكة",
          style: TextStyle(
-           
+           fontSize: 18,
          ) ,
        ),
      );
