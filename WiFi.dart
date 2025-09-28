@@ -1355,9 +1355,14 @@ class WifiInfoScreen extends StatelessWidget {
     );
   }
 }
-class _WifiInfoScreen extends StatelessWidget {
+class _WifiInfoScreen extends StatefulWidget {
   const _WifiInfoScreen({super.key});
 
+  @override
+  State<_WifiInfoScreen> createState() => _WifiInfoScreenState();
+}
+
+class _WifiInfoScreenState extends State<_WifiInfoScreen> {
   final    Map<String, String> wifiInfo = const {
     'SSID': 'جاري التحميل...',
     'BSSID': 'جاري التحميل...',
@@ -1369,6 +1374,9 @@ class _WifiInfoScreen extends StatelessWidget {
     'Link Speed': 'جاري التحميل...',
     'Security': 'جاري التحميل...',
   };
+  Future<void>getNetworkInfo() async{
+
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1395,6 +1403,7 @@ class _WifiInfoScreen extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildMainCard(){
     return Card(
       margin: EdgeInsets.all(16),
@@ -1446,6 +1455,7 @@ class _WifiInfoScreen extends StatelessWidget {
       ),
     );
   }
+
     Widget _buildDetailsSection(){
      return Padding(
          padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -1458,6 +1468,7 @@ class _WifiInfoScreen extends StatelessWidget {
        ),
      );
     }
+
     List<Widget> _buildInfoList(){
     List<Widget> widgets = [];
 
@@ -1488,6 +1499,7 @@ class _WifiInfoScreen extends StatelessWidget {
     }
 return widgets;
     }
+
   double _teSignalValue(String signalText){
     if(signalText.contains("ضعيفة"))return 0.3;
     if(signalText.contains("متوسطة"))return 0.5;
@@ -1495,7 +1507,7 @@ return widgets;
     if(signalText.contains("ممتازة"))return 0.9;
     return 0.75;
 
-    
+
   }
 }
 
