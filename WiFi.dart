@@ -1432,7 +1432,8 @@ class _WifiInfoScreen extends StatelessWidget {
               wifiInfo['Signal Strength']!,
               style: TextStyle(
                 fontSize: 16,
-                
+                fontWeight: FontWeight.bold,
+                color: 
               ),
             )
 
