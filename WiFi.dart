@@ -1371,7 +1371,8 @@ class _WifiInfoScreenState extends State<_WifiInfoScreen> {
   String sub='';
   String ls='';
   String fr='';
-  String nameid='';
+  String sec='';
+  String sst='';
 
   final    Map<String, String> wifiInfo = const {
     'SSID': 'جاري التحميل...',
@@ -1392,7 +1393,8 @@ class _WifiInfoScreenState extends State<_WifiInfoScreen> {
             final wifiGateway= await info.getWifiGatewayIP();
             final wifiSubnet= await info.getWifiSubmask();
              setState(() {
-               nemeid=
+               nid=wifiName ?? 'غير متصل';
+               bssid=wifiBSSID ?? 'غير معروف'
              });
 
   }
