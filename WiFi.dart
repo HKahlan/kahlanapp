@@ -1428,6 +1428,9 @@ class _WifiInfoScreen extends StatelessWidget {
 
             ),
             SizedBox(height: 8,),
+            Text(
+              wifiInfo['']
+            )
 
         ],
       ),),
