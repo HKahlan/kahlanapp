@@ -1394,7 +1394,11 @@ class _WifiInfoScreenState extends State<_WifiInfoScreen> {
             final wifiSubnet= await info.getWifiSubmask();
              setState(() {
                nid=wifiName ?? 'غير متصل';
-               bssid=wifiBSSID ?? 'غير معروف'
+               bssid=wifiBSSID ?? 'غير معروف';
+               ip=wifiIP ?? 'غير معروف';
+               get=wifiGateway ?? 'غير معروف';
+               sub =wifiSubnet ?? 'غير معروف';
+               
              });
 
   }
