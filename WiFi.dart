@@ -1358,7 +1358,7 @@ class WifiInfoScreen extends StatelessWidget {
 class _WifiInfoScreen extends StatelessWidget {
   const _WifiInfoScreen({super.key});
 
-  Map<String, String> wifiInfo =  {
+  final Map<String, String> wifiInfo =  const{
     'SSID': 'جاري التحميل...',
     'BSSID': 'جاري التحميل...',
     'IP Address': 'جاري التحميل...',
@@ -1383,6 +1383,7 @@ class _WifiInfoScreen extends StatelessWidget {
 
         ],
       ),
+      body: ListView(),
     );
   }
 }
