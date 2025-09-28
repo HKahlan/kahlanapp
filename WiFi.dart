@@ -1085,263 +1085,263 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:network_info_plus/network_info_plus.dart';
-
-class WifiInfoScreen extends StatefulWidget {
-  const WifiInfoScreen({super.key});
-
-  @override
-  State<WifiInfoScreen> createState() => _WifiInfoScreenState();
-}
-
-class _WifiInfoScreenState extends State<WifiInfoScreen> {
-
-  final NetworkInfo networkInfo = NetworkInfo();
-
-  Map<String, String> wifiInfo = {
-    'SSID': 'جاري التحميل...',
-    'BSSID': 'جاري التحميل...',
-    'IP Address': 'جاري التحميل...',
-    'Signal Strength': 'جاري القياس...',
-    'Gateway': '192.168.1.1',
-    'Subnet Mask': '255.255.255.0',
-    'Frequency': '2.4 GHz',
-  };
-
-  bool _isRefreshing = false;
-  bool _isConnected = false;
-
-  Future<void> _refreshWifiInfo() async {
-    setState(() {
-      _isRefreshing = true;
-    });
-
-    try {
-      // جلب المعلومات الحقيقية
-      String? wifiName = await networkInfo.getWifiName();
-      String? wifiBSSID = await networkInfo.getWifiBSSID();
-      String? wifiIP = await networkInfo.getWifiIP();
-
-      // التحقق من الاتصال                                يعني هل القيمة فارغة
-      _isConnected =
-          wifiName != null &&
-          wifiName != 'null' &&
-          wifiName.isNotEmpty &&
-          wifiIP != null;
-
-      if (_isConnected) {
-        setState(() {
-          wifiInfo['SSID'] = wifiName!;
-          wifiInfo['BSSID'] = wifiBSSID ?? 'غير معروف';
-          wifiInfo['IP Address'] = wifiIP!;
-          wifiInfo['Signal Strength'] = _getRealisticSignalStrength();
-          _isRefreshing = false;
-        });
-      } else {
-        setState(() {
-          wifiInfo['SSID'] = 'غير متصل';
-          wifiInfo['BSSID'] = 'غير متوفر';
-          wifiInfo['IP Address'] = 'غير متوفر';
-          wifiInfo['Signal Strength'] = 'غير متوفر';
-          _isRefreshing = false;
-        });
-      }
-    } catch (e) {//التقط الخطاء
-      setState(() {                               //eمتغير نعمل به معلومات الخطاء
-        wifiInfo['SSID'] = 'خطأ في الاتصال';
-        _isRefreshing = false;
-        _isConnected = false;
-      });
-    }
-  }
-
-  // محاكاة واقعية لقوة الإشارة (لأن network_info_plus لا يوفر RSSI مباشرة)
-  String _getRealisticSignalStrength() {
-    final strengths = [
-      'ضعيفة (30%)',
-      'متوسطة (50%)',
-      'قوية (75%)',
-      'ممتازة (90%)',
-    ];
-    return strengths[DateTime.now().millisecond % strengths.length];
-  }
-//دالة النسخ من نوع
-  void _copyToClipboard(String text, String fieldName) {
-    if (text == 'غير متوفر' ||
-        text == 'غير متصل' ||                  //التحقق من النص
-        text.contains('جاري التحميل')) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('لا يوجد محتوى لنسخه في $fieldName')),
-      );
-      return;
-    }
-//نشاء كان جديد
-    Clipboard.setData(ClipboardData(text: text));
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('تم نسخ $fieldName إلى الحافظة')));
-  }
-//دالة تستدعي مرة واحدة
-  @override
-  void initState() {
-    super.initState();
-    _refreshWifiInfo();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text("معلومات الشبكة"),//استخدمنا عامل شرطي
-        backgroundColor: _isConnected ? Colors.green : Colors.orange,
-        actions: [//قائمت ازرار
-          IconButton(
-            icon: _isConnected
-                ? Icon(Icons.wifi, color: Colors.white)
-                :  Icon(Icons.wifi_off, color: Colors.white),
-            onPressed: null,
-          ),
-          IconButton(
-            icon: _isRefreshing
-                ? const CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                    strokeWidth: 2,
-                  )
-                : const Icon(Icons.refresh),
-            onPressed: _isRefreshing ? null : _refreshWifiInfo,
-          ),
-        ],
-      ),
-      body: _isRefreshing
-          ? const Center(child: CircularProgressIndicator())
-          : ListView(
-              children: [
-                // البطاقة الرئيسية
-                Card(
-                  margin: const EdgeInsets.all(16),
-                  color: _isConnected ? Colors.green[50] : Colors.orange[50],
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      children: [
-                        Icon(
-                          _isConnected ? Icons.wifi : Icons.wifi_off,
-                          size: 48,
-                          color: _isConnected ? Colors.green : Colors.orange,
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          _isConnected ? 'متصل بالشبكة' : 'غير متصل',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: _isConnected ? Colors.green : Colors.orange,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          wifiInfo['SSID']!,
-                          style: const TextStyle(fontSize: 16),
-                        ),
-                        if (_isConnected) ...[
-                          const SizedBox(height: 16),
-                          LinearProgressIndicator(
-                            value: _calculateSignalValue(
-                              wifiInfo['Signal Strength']!,
-                            ),
-                            backgroundColor: Colors.grey[300],
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                              _getSignalColor(wifiInfo['Signal Strength']!),
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(wifiInfo['Signal Strength']!),
-                        ],
-                      ],
-                    ),
-                  ),
-                ),
-
-                // المعلومات التفصيلية (تظهر فقط عند الاتصال)
-                if (_isConnected) ...[
-                  const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text(
-                      "تفاصيل الشبكة",
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  for (var enter in wifiInfo.entries)
-                    Card(
-                      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                      child: ListTile(
-                        title: Text(enter.key),
-                        subtitle: Text(enter.value),
-                      ),
-                    ),
-                  //             ...wifiInfo.entries.map((entry) {
-                  //               if (entry.key == 'SSID' || entry.key == 'Signal Strength') {
-                  //                 return const SizedBox.shrink();
-                  //               }
-                  //
-                  //               return Card(
-                  //                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                  //                 child: ListTile(
-                  //                   title: Text(entry.key),
-                  //                   subtitle: Text(entry.value),
-                  //                   trailing: IconButton(
-                  //                     icon: const Icon(Icons.copy, size: 20),
-                  //                     onPressed: () => _copyToClipboard(entry.value, entry.key),
-                  //                   ),
-                  //                   onLongPress: () => _copyToClipboard(entry.value, entry.key),
-                  //                 ),
-                  //               );
-                  //             }).toList(),
-                ] else ...[
-                  // رسالة عند عدم الاتصال
-                  const Padding(
-                    padding: EdgeInsets.all(32),
-                    child: Column(
-                      children: [
-                        Icon(Icons.wifi_off, size: 64, color: Colors.orange),
-                        SizedBox(height: 16),
-                        Text(
-                          'غير متصل بأي شبكة Wi-Fi',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        SizedBox(height: 8),
-                        Text(
-                          'يرجى الاتصال بشبكة Wi-Fi لعرض المعلومات',
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ],
-            ),
-    );
-  }
-
-  double _calculateSignalValue(String signalText) {
-    if (signalText.contains('ضعيفة')) return 0.3;
-    if (signalText.contains('متوسطة')) return 0.5;
-    if (signalText.contains('قوية')) return 0.75;
-    if (signalText.contains('ممتازة')) return 0.9;
-    return 0.5;
-  }
-
-  Color _getSignalColor(String signalText) {
-    if (signalText.contains('ضعيفة')) return Colors.red;
-    if (signalText.contains('متوسطة')) return Colors.orange;
-    if (signalText.contains('قوية')) return Colors.green;
-    if (signalText.contains('ممتازة')) return Colors.green;
-    return Colors.blue;
-  }
-}
+//
+// class WifiInfoScreen extends StatefulWidget {
+//   const WifiInfoScreen({super.key});
+//
+//   @override
+//   State<WifiInfoScreen> createState() => _WifiInfoScreenState();
+// }
+//
+// class _WifiInfoScreenState extends State<WifiInfoScreen> {
+//
+//   final NetworkInfo networkInfo = NetworkInfo();
+//
+//   Map<String, String> wifiInfo = {
+//     'SSID': 'جاري التحميل...',
+//     'BSSID': 'جاري التحميل...',
+//     'IP Address': 'جاري التحميل...',
+//     'Signal Strength': 'جاري القياس...',
+//     'Gateway': '192.168.1.1',
+//     'Subnet Mask': '255.255.255.0',
+//     'Frequency': '2.4 GHz',
+//   };
+//
+//   bool _isRefreshing = false;
+//   bool _isConnected = false;
+//
+//   Future<void> _refreshWifiInfo() async {
+//     setState(() {
+//       _isRefreshing = true;
+//     });
+//
+//     try {
+//       // جلب المعلومات الحقيقية
+//       String? wifiName = await networkInfo.getWifiName();
+//       String? wifiBSSID = await networkInfo.getWifiBSSID();
+//       String? wifiIP = await networkInfo.getWifiIP();
+//
+//       // التحقق من الاتصال                                يعني هل القيمة فارغة
+//       _isConnected =
+//           wifiName != null &&
+//           wifiName != 'null' &&
+//           wifiName.isNotEmpty &&
+//           wifiIP != null;
+//
+//       if (_isConnected) {
+//         setState(() {
+//           wifiInfo['SSID'] = wifiName!;
+//           wifiInfo['BSSID'] = wifiBSSID ?? 'غير معروف';
+//           wifiInfo['IP Address'] = wifiIP!;
+//           wifiInfo['Signal Strength'] = _getRealisticSignalStrength();
+//           _isRefreshing = false;
+//         });
+//       } else {
+//         setState(() {
+//           wifiInfo['SSID'] = 'غير متصل';
+//           wifiInfo['BSSID'] = 'غير متوفر';
+//           wifiInfo['IP Address'] = 'غير متوفر';
+//           wifiInfo['Signal Strength'] = 'غير متوفر';
+//           _isRefreshing = false;
+//         });
+//       }
+//     } catch (e) {//التقط الخطاء
+//       setState(() {                               //eمتغير نعمل به معلومات الخطاء
+//         wifiInfo['SSID'] = 'خطأ في الاتصال';
+//         _isRefreshing = false;
+//         _isConnected = false;
+//       });
+//     }
+//   }
+//
+//   // محاكاة واقعية لقوة الإشارة (لأن network_info_plus لا يوفر RSSI مباشرة)
+//   String _getRealisticSignalStrength() {
+//     final strengths = [
+//       'ضعيفة (30%)',
+//       'متوسطة (50%)',
+//       'قوية (75%)',
+//       'ممتازة (90%)',
+//     ];
+//     return strengths[DateTime.now().millisecond % strengths.length];
+//   }
+// //دالة النسخ من نوع
+//   void _copyToClipboard(String text, String fieldName) {
+//     if (text == 'غير متوفر' ||
+//         text == 'غير متصل' ||                  //التحقق من النص
+//         text.contains('جاري التحميل')) {
+//       ScaffoldMessenger.of(context).showSnackBar(
+//         SnackBar(content: Text('لا يوجد محتوى لنسخه في $fieldName')),
+//       );
+//       return;
+//     }
+// //نشاء كان جديد
+//     Clipboard.setData(ClipboardData(text: text));
+//     ScaffoldMessenger.of(
+//       context,
+//     ).showSnackBar(SnackBar(content: Text('تم نسخ $fieldName إلى الحافظة')));
+//   }
+// //دالة تستدعي مرة واحدة
+//   @override
+//   void initState() {
+//     super.initState();
+//     _refreshWifiInfo();
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(
+//         title: const Text("معلومات الشبكة"),//استخدمنا عامل شرطي
+//         backgroundColor: _isConnected ? Colors.green : Colors.orange,
+//         actions: [//قائمت ازرار
+//           IconButton(
+//             icon: _isConnected
+//                 ? Icon(Icons.wifi, color: Colors.white)
+//                 :  Icon(Icons.wifi_off, color: Colors.white),
+//             onPressed: null,
+//           ),
+//           IconButton(
+//             icon: _isRefreshing
+//                 ? const CircularProgressIndicator(
+//                     valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+//                     strokeWidth: 2,
+//                   )
+//                 : const Icon(Icons.refresh),
+//             onPressed: _isRefreshing ? null : _refreshWifiInfo,
+//           ),
+//         ],
+//       ),
+//       body: _isRefreshing
+//           ? const Center(child: CircularProgressIndicator())
+//           : ListView(
+//               children: [
+//                 // البطاقة الرئيسية
+//                 Card(
+//                   margin: const EdgeInsets.all(16),
+//                   color: _isConnected ? Colors.green[50] : Colors.orange[50],
+//                   child: Padding(
+//                     padding: const EdgeInsets.all(16),
+//                     child: Column(
+//                       children: [
+//                         Icon(
+//                           _isConnected ? Icons.wifi : Icons.wifi_off,
+//                           size: 48,
+//                           color: _isConnected ? Colors.green : Colors.orange,
+//                         ),
+//                         const SizedBox(height: 16),
+//                         Text(
+//                           _isConnected ? 'متصل بالشبكة' : 'غير متصل',
+//                           style: TextStyle(
+//                             fontSize: 18,
+//                             fontWeight: FontWeight.bold,
+//                             color: _isConnected ? Colors.green : Colors.orange,
+//                           ),
+//                         ),
+//                         const SizedBox(height: 8),
+//                         Text(
+//                           wifiInfo['SSID']!,
+//                           style: const TextStyle(fontSize: 16),
+//                         ),
+//                         if (_isConnected) ...[
+//                           const SizedBox(height: 16),
+//                           LinearProgressIndicator(
+//                             value: _calculateSignalValue(
+//                               wifiInfo['Signal Strength']!,
+//                             ),
+//                             backgroundColor: Colors.grey[300],
+//                             valueColor: AlwaysStoppedAnimation<Color>(
+//                               _getSignalColor(wifiInfo['Signal Strength']!),
+//                             ),
+//                           ),
+//                           const SizedBox(height: 8),
+//                           Text(wifiInfo['Signal Strength']!),
+//                         ],
+//                       ],
+//                     ),
+//                   ),
+//                 ),
+//
+//                 // المعلومات التفصيلية (تظهر فقط عند الاتصال)
+//                 if (_isConnected) ...[
+//                   const Padding(
+//                     padding: EdgeInsets.all(16),
+//                     child: Text(
+//                       "تفاصيل الشبكة",
+//                       style: TextStyle(
+//                         fontSize: 18,
+//                         fontWeight: FontWeight.bold,
+//                       ),
+//                     ),
+//                   ),
+//                   for (var enter in wifiInfo.entries)
+//                     Card(
+//                       margin: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+//                       child: ListTile(
+//                         title: Text(enter.key),
+//                         subtitle: Text(enter.value),
+//                       ),
+//                     ),
+//                   //             ...wifiInfo.entries.map((entry) {
+//                   //               if (entry.key == 'SSID' || entry.key == 'Signal Strength') {
+//                   //                 return const SizedBox.shrink();
+//                   //               }
+//                   //
+//                   //               return Card(
+//                   //                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+//                   //                 child: ListTile(
+//                   //                   title: Text(entry.key),
+//                   //                   subtitle: Text(entry.value),
+//                   //                   trailing: IconButton(
+//                   //                     icon: const Icon(Icons.copy, size: 20),
+//                   //                     onPressed: () => _copyToClipboard(entry.value, entry.key),
+//                   //                   ),
+//                   //                   onLongPress: () => _copyToClipboard(entry.value, entry.key),
+//                   //                 ),
+//                   //               );
+//                   //             }).toList(),
+//                 ] else ...[
+//                   // رسالة عند عدم الاتصال
+//                   const Padding(
+//                     padding: EdgeInsets.all(32),
+//                     child: Column(
+//                       children: [
+//                         Icon(Icons.wifi_off, size: 64, color: Colors.orange),
+//                         SizedBox(height: 16),
+//                         Text(
+//                           'غير متصل بأي شبكة Wi-Fi',
+//                           style: TextStyle(
+//                             fontSize: 18,
+//                             fontWeight: FontWeight.bold,
+//                           ),
+//                           textAlign: TextAlign.center,
+//                         ),
+//                         SizedBox(height: 8),
+//                         Text(
+//                           'يرجى الاتصال بشبكة Wi-Fi لعرض المعلومات',
+//                           textAlign: TextAlign.center,
+//                         ),
+//                       ],
+//                     ),
+//                   ),
+//                 ],
+//               ],
+//             ),
+//     );
+//   }
+//
+//   double _calculateSignalValue(String signalText) {
+//     if (signalText.contains('ضعيفة')) return 0.3;
+//     if (signalText.contains('متوسطة')) return 0.5;
+//     if (signalText.contains('قوية')) return 0.75;
+//     if (signalText.contains('ممتازة')) return 0.9;
+//     return 0.5;
+//   }
+//
+//   Color _getSignalColor(String signalText) {
+//     if (signalText.contains('ضعيفة')) return Colors.red;
+//     if (signalText.contains('متوسطة')) return Colors.orange;
+//     if (signalText.contains('قوية')) return Colors.green;
+//     if (signalText.contains('ممتازة')) return Colors.green;
+//     return Colors.blue;
+//   }
+// }
