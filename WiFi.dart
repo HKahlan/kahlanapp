@@ -1397,8 +1397,14 @@ class _WifiInfoScreen extends StatelessWidget {
     return Card(
       margin: EdgeInsets.all(16),
       color: Colors.green[50],
-      child: Padding(padding: EdgeInsets.all(16)),
-    )
+      child: Padding(padding: EdgeInsets.all(16),
+      child: Column(
+          children: [
+            
+
+        ],
+      ),),
+    );
   }
 }
 
