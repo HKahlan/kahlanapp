@@ -1358,15 +1358,18 @@ class WifiInfoScreen extends StatelessWidget {
 class _WifiInfoScreen extends StatelessWidget {
   const _WifiInfoScreen({super.key});
 
-  final Map<String, String> wifiInfo =  const{
+  final    Map<String, String> wifiInfo = const {
     'SSID': 'جاري التحميل...',
     'BSSID': 'جاري التحميل...',
     'IP Address': 'جاري التحميل...',
-    'Signal Strength': 'جاري القياس...',
-    'Gateway': '192.168.1.1',
-    'Subnet Mask': '255.255.255.0',
-    'Frequency': '2.4 GHz',
+    'Subnet Mask': 'جاري التحميل...',
+    'Gateway': 'جاري التحميل...',
+    'Signal Strength': 'جاري التحميل...',
+    'Frequency': 'جاري التحميل...',
+    'Link Speed': 'جاري التحميل...',
+    'Security': 'جاري التحميل...',
   };
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -1385,14 +1388,14 @@ class _WifiInfoScreen extends StatelessWidget {
       ),
       body: ListView(
         children: [
-          _inCard1(),
-          _inCard2(),
-          ..._inCard3(),
+          _buildMainCard(),
+          _buildDetailsSection(),
+          ..._buildInfoList(),
         ],
       ),
     );
   }
-  Widget _inCard1(){
+  Widget _buildMainCard(){
     return Card(
       margin: EdgeInsets.all(16),
       color: Colors.green[50],
@@ -1443,7 +1446,7 @@ class _WifiInfoScreen extends StatelessWidget {
       ),
     );
   }
-    Widget _inCard2(){
+    Widget _buildDetailsSection(){
      return Padding(
          padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
        child: Text(
@@ -1455,7 +1458,7 @@ class _WifiInfoScreen extends StatelessWidget {
        ),
      );
     }
-    List<Widget> _inCard3(){
+    List<Widget> _buildInfoList(){
     List<Widget> widgets = [];
 
     var entries=wifiInfo.entries.where((ent)=>
