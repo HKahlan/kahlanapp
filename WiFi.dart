@@ -1401,7 +1401,12 @@ class _WifiInfoScreen extends StatelessWidget {
       child: Column(
           children: [
             Icon(Icons.wifi,size: 64,color: Colors.green,),
-            SizedBox(height: 16,)
+            SizedBox(height: 16,),
+
+            Text(
+              wifiInfo["SSID"]!,
+              style: ,
+            )
 
         ],
       ),),
