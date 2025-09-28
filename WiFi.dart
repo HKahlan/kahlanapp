@@ -1401,7 +1401,7 @@ class _WifiInfoScreen extends StatelessWidget {
       child: Column(
           children: [
             Icon(Icons.wifi,size: 64,color: Colors.green,),
-            SizedBox(h)
+            SizedBox(height: 16,)
 
         ],
       ),),
