@@ -1385,10 +1385,18 @@ class _WifiInfoScreen extends StatelessWidget {
       ),
       body: ListView(
         children: [
+          _Chrd1(),
+          _Chrd2(),
+          _Chrd3(),
           
         ],
       ),
     );
+  }
+  Widget _Chrd1(){
+    return Card(
+      margin: EdgeInsets.all(16),
+    )
   }
 }
 
