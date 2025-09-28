@@ -1387,7 +1387,7 @@ class _WifiInfoScreen extends StatelessWidget {
         children: [
           _inCard1(),
           _inCard2(),
-          _inCard3(),
+          ..._inCard3(),
         ],
       ),
     );
@@ -1454,6 +1454,24 @@ class _WifiInfoScreen extends StatelessWidget {
          ) ,
        ),
      );
+    }
+    List<Widget> _inCard3(){
+    List<Widget> widg = [];
+
+    var entri=wifiInfo.entries.where((ent)=>
+        ent.key !='SSID'&&
+        ent.key !='Security'&&
+        ent.key !='Signal Strength'
+    );
+    for (var ent in entri){
+      widg.add(
+        Card(
+          margin: EdgeInsets.symmetric(horizontal: 16,vertical: 4),
+        )
+
+      )
+    }
+
     }
   double _calcuat(String signa){
     
