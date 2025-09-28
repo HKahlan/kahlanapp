@@ -1409,7 +1409,10 @@ class _WifiInfoScreen extends StatelessWidget {
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
-            )
+              textAlign: TextAlign.center,
+            ),
+            SizedBox(height: 8,),
+            
 
         ],
       ),),
