@@ -1398,8 +1398,12 @@ class _WifiInfoScreenState extends State<_WifiInfoScreen> {
                ip=wifiIP ?? 'غير معروف';
                get=wifiGateway ?? 'غير معروف';
                sub =wifiSubnet ?? 'غير معروف';
-               
+
              });
+             @override
+             void initState(){
+               super.initState();
+            }
 
   }
 
