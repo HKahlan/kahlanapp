@@ -1485,7 +1485,13 @@ class _WifiInfoScreen extends StatelessWidget {
     }
 return widgets;
     }
-  double _calcuat(String signa){
+  double _calcuat(String signalText){
+    if(signalText.contains("ضعيفة"))return 0.3;
+    if(signalText.contains("متوسطة"))return 0.5;
+    if(signalText.contains("قوية"))return 0.75;
+    if(signalText.contains("ممتازة"))return 0.9;
+    return 0.75
+
     
   }
 }
