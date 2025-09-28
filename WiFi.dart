@@ -1469,7 +1469,8 @@ class _WifiInfoScreen extends StatelessWidget {
           margin: EdgeInsets.symmetric(horizontal: 16,vertical: 4),
           child: ListTile(
             title: Text(
-              
+              ent.key,
+              style: ,
             ),
 
           ),
