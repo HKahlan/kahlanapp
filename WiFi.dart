@@ -1472,7 +1472,8 @@ class _WifiInfoScreen extends StatelessWidget {
               ent.key,
               style: TextStyle(fontWeight: FontWeight.w500) ,
             ),
-            subtitle: Text(data),
+            subtitle: Text(ent.value),
+            trailing: Icon(icon),
 
           ),
         )
