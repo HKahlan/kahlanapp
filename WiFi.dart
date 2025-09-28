@@ -1405,7 +1405,9 @@ class _WifiInfoScreen extends StatelessWidget {
 
             Text(
               wifiInfo["SSID"]!,
-              style: ,
+              style: TextStyle(
+                
+              ),
             )
 
         ],
