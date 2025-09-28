@@ -1365,7 +1365,7 @@ class _WifiInfoScreen extends StatelessWidget {
         title: Text("معلومات الشبكة"),
         backgroundColor: Colors.blue,
         actions: [
-          IconButton(onPressed: null, icon:
+          IconButton(onPressed: null, icon:Icon( Icons.refresh))
         ],
       ),
     );
