@@ -1412,7 +1412,11 @@ class _WifiInfoScreen extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 8,),
-            
+            Text(
+              wifiInfo['Security']!;
+              
+            )
+
 
         ],
       ),),
