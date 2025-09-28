@@ -1475,6 +1475,7 @@ class _WifiInfoScreen extends StatelessWidget {
             subtitle: Text(ent.value),
             trailing: IconButton(icon: Icon(Icons.copy,size: 20,color: Colors.grey,),
             onPressed: null,
+              tooltip: "نسخ الى الحافظة",
 
           ),
         )
