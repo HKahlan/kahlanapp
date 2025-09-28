@@ -1387,7 +1387,7 @@ class _WifiInfoScreen extends StatelessWidget {
         children: [
           _inCard1(),
           _inCard2(),
-          _inCard2(),
+          _inCard3(),
         ],
       ),
     );
@@ -1434,13 +1434,19 @@ class _WifiInfoScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
                 color: Colors.green,
               ),
+              textAlign: TextAlign.center,
+
             ),
 
         ],
-      ),),
+      ),
+      ),
     );
   }
-  double _calcuat(String signaT){
+    Widget _inCard2(){
+     return Padding(padding: EdgeInsets.fromLTRB(16, 8, 16, bottom))
+    }
+  double _calcuat(String signa){
     
   }
 }
