@@ -1375,7 +1375,11 @@ class _WifiInfoScreenState extends State<_WifiInfoScreen> {
     'Security': 'جاري التحميل...',
   };
   Future<void>getNetworkInfo() async{
-
+            final info=NetworkInfo();
+            final wifiName= await info.getWifiName();
+            final wifiBSSID= await info.getWifiBSSID();
+            final wifiIP= await info.getWifiIP();
+            final wifi
   }
 
   @override
