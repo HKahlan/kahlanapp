@@ -1431,6 +1431,9 @@ class _WifiInfoScreen extends StatelessWidget {
       ),),
     );
   }
+  double _calcuat(String signal){
+    
+  }
 }
 
 
