@@ -1345,3 +1345,27 @@ import 'package:network_info_plus/network_info_plus.dart';
 //     return Colors.blue;
 //   }
 // }
+class WifiInfoScreen extends StatelessWidget {
+  const WifiInfoScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: _WifiInfoScreen(),
+    );
+  }
+}
+class _WifiInfoScreen extends StatelessWidget {
+  const _WifiInfoScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("معلومات الشبكة"),
+      ),
+    );
+  }
+}
+
+
