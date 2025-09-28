@@ -1385,15 +1385,14 @@ class _WifiInfoScreen extends StatelessWidget {
       ),
       body: ListView(
         children: [
-          _inChrd(),
-          _Chrd2(),
-          _Chrd3(),
-          
+          _inCard1(),
+          _inCard2(),
+          _inCard2(),
         ],
       ),
     );
   }
-  Widget _inChrd(){
+  Widget _inCard1(){
     return Card(
       margin: EdgeInsets.all(16),
       color: Colors.green[50],
@@ -1435,7 +1434,7 @@ class _WifiInfoScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
                 color: Colors.green,
               ),
-            )
+            ),
 
         ],
       ),),
