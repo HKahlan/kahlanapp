@@ -1421,7 +1421,7 @@ class _WifiInfoScreen extends StatelessWidget {
             ),
             SizedBox(height: 16,),
             LinearProgressIndicator(
-              value: _calcuat(wifiInfo['Signal Strength']!),
+              value: _teSignalValue(wifiInfo['Signal Strength']!),
               backgroundColor:Colors.grey[300] ,
               valueColor: AlwaysStoppedAnimation<Color>(Colors.green),
 
@@ -1485,7 +1485,7 @@ class _WifiInfoScreen extends StatelessWidget {
     }
 return widgets;
     }
-  double _calcuat(String signalText){
+  double _teSignalValue(String signalText){
     if(signalText.contains("ضعيفة"))return 0.3;
     if(signalText.contains("متوسطة"))return 0.5;
     if(signalText.contains("قوية"))return 0.75;
