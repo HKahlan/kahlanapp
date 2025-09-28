@@ -1444,7 +1444,10 @@ class _WifiInfoScreen extends StatelessWidget {
     );
   }
     Widget _inCard2(){
-     return Padding(padding: EdgeInsets.fromLTRB(16, 8, 16, bottom))
+     return Padding(
+         padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
+       child: Text(),
+     );
     }
   double _calcuat(String signa){
     
