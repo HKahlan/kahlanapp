@@ -1368,7 +1368,7 @@ class _WifiInfoScreen extends StatelessWidget {
           IconButton(
               onPressed: null,
               icon:Icon( Icons.refresh),
-              tooltip: "تحديث معل",
+              tooltip: "تحديث معلومات",
 
           ),
 
