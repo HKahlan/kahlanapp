@@ -1422,7 +1422,9 @@ class _WifiInfoScreen extends StatelessWidget {
             ),
             SizedBox(height: 16,),
             LinearProgressIndicator(
-              
+              value: _calcuat(wifiInfo['Signal Strength']!),
+              backgroundColor: ,
+
             )
 
         ],
