@@ -1448,7 +1448,9 @@ class _WifiInfoScreen extends StatelessWidget {
          padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
        child: Text(
          "تفاصيل الشبكة",
-         style: ,
+         style: TextStyle(
+           
+         ) ,
        ),
      );
     }
