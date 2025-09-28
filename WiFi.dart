@@ -1470,7 +1470,7 @@ class _WifiInfoScreen extends StatelessWidget {
           child: ListTile(
             title: Text(
               ent.key,
-              style: ,
+              style: TextStyle(fontWeight: FontWeight.w500) ,
             ),
 
           ),
