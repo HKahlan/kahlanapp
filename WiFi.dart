@@ -1433,7 +1433,7 @@ class _WifiInfoScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                color: 
+                color: Colors.green,
               ),
             )
 
