@@ -1473,7 +1473,7 @@ class _WifiInfoScreen extends StatelessWidget {
               style: TextStyle(fontWeight: FontWeight.w500) ,
             ),
             subtitle: Text(ent.value),
-            trailing: Icon(Icons.copy,size: 20,),
+            trailing: Icon(Icons.copy,size: 20,color: Colors.grey,),
 
           ),
         )
