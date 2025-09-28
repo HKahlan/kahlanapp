@@ -1363,7 +1363,7 @@ class _WifiInfoScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text("معلومات الشبكة"),
-        backgroundColor: ,
+        backgroundColor: Colors.blue,
       ),
     );
   }
