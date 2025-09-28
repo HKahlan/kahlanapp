@@ -1396,6 +1396,7 @@ class _WifiInfoScreen extends StatelessWidget {
   Widget _Chrd1(){
     return Card(
       margin: EdgeInsets.all(16),
+      
     )
   }
 }
