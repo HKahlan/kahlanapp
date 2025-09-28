@@ -1456,15 +1456,15 @@ class _WifiInfoScreen extends StatelessWidget {
      );
     }
     List<Widget> _inCard3(){
-    List<Widget> widg = [];
+    List<Widget> widgets = [];
 
-    var entri=wifiInfo.entries.where((ent)=>
+    var entries=wifiInfo.entries.where((ent)=>
         ent.key !='SSID'&&
         ent.key !='Security'&&
         ent.key !='Signal Strength'
     );
-    for (var ent in entri){
-      widg.add(
+    for (var ent in entries){
+      widgets.add(
         Card(
           margin: EdgeInsets.symmetric(horizontal: 16,vertical: 4),
           child: ListTile(
@@ -1478,11 +1478,12 @@ class _WifiInfoScreen extends StatelessWidget {
               tooltip: "نسخ الى الحافظة",
 
           ),
-        )
+        ),
+        ),
 
-      )
+      );
     }
-
+return widgets;
     }
   double _calcuat(String signa){
     
