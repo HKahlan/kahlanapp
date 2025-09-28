@@ -1358,11 +1358,21 @@ class WifiInfoScreen extends StatelessWidget {
 class _WifiInfoScreen extends StatefulWidget {
   const _WifiInfoScreen({super.key});
 
+
   @override
   State<_WifiInfoScreen> createState() => _WifiInfoScreenState();
 }
 
 class _WifiInfoScreenState extends State<_WifiInfoScreen> {
+  String nid='';
+  String bssid='';
+  String ip='';
+  String get='';
+  String sub='';
+  String ls='';
+  String fr='';
+  String nameid='';
+
   final    Map<String, String> wifiInfo = const {
     'SSID': 'جاري التحميل...',
     'BSSID': 'جاري التحميل...',
@@ -1379,7 +1389,12 @@ class _WifiInfoScreenState extends State<_WifiInfoScreen> {
             final wifiName= await info.getWifiName();
             final wifiBSSID= await info.getWifiBSSID();
             final wifiIP= await info.getWifiIP();
-            final wifi
+            final wifiGateway= await info.getWifiGatewayIP();
+            final wifiSubnet= await info.getWifiSubmask();
+             setState(() {
+               nemeid=
+             });
+
   }
 
   @override
