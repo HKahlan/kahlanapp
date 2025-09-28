@@ -1490,7 +1490,7 @@ return widgets;
     if(signalText.contains("متوسطة"))return 0.5;
     if(signalText.contains("قوية"))return 0.75;
     if(signalText.contains("ممتازة"))return 0.9;
-    return 0.75
+    return 0.75;
 
     
   }
