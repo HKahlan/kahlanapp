@@ -1358,6 +1358,15 @@ class WifiInfoScreen extends StatelessWidget {
 class _WifiInfoScreen extends StatelessWidget {
   const _WifiInfoScreen({super.key});
 
+  Map<String, String> wifiInfo =  {
+    'SSID': 'جاري التحميل...',
+    'BSSID': 'جاري التحميل...',
+    'IP Address': 'جاري التحميل...',
+    'Signal Strength': 'جاري القياس...',
+    'Gateway': '192.168.1.1',
+    'Subnet Mask': '255.255.255.0',
+    'Frequency': '2.4 GHz',
+  };
   @override
   Widget build(BuildContext context) {
     return Scaffold(
