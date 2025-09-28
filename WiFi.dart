@@ -1430,7 +1430,10 @@ class _WifiInfoScreen extends StatelessWidget {
             SizedBox(height: 8,),
             Text(
               wifiInfo['Signal Strength']!,
-              style: TextStyle(),
+              style: TextStyle(
+                fontSize: 16,
+                
+              ),
             )
 
         ],
