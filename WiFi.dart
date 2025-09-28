@@ -1419,8 +1419,11 @@ class _WifiInfoScreen extends StatelessWidget {
                 color: Colors.grey,
               ),
               textAlign: TextAlign.center,
+            ),
+            SizedBox(height: 16,),
+            LinearProgressIndicator(
+              
             )
-
 
         ],
       ),),
